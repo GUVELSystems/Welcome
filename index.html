@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Welcome Sheet — Metrics Works Saltillo</title>
+<link rel="stylesheet" href="style.css">
+<style>
+ #gear{position:absolute;top:84px;right:34px;z-index:6}
+ .slide{padding:0}
+ .hero-in{gap:clamp(8px,1.8vh,18px);max-width:100vw}
+ .hero-logo{padding:clamp(10px,2vh,20px) clamp(20px,3vw,34px)}.hero-logo img{height:clamp(44px,9vh,96px)}
+ .hero-title{font-size:clamp(30px,5.2vw,78px);max-width:94vw;text-wrap:balance}
+ .wel{gap:clamp(4px,1vh,10px)}
+ .wel .wc{font:700 clamp(15px,1.8vw,24px) var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--gr)}
+ .wvn{display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:800;letter-spacing:-.02em;line-height:1.05;text-shadow:0 4px 30px rgba(0,0,0,.5)}
+ .wvn.n1{font-size:clamp(32px,min(6vw,11vh),96px)}.wvn.n2{font-size:clamp(28px,min(5vw,9vh),76px)}.wvn.n3,.wvn.n4{font-size:clamp(24px,min(4vw,7vh),58px)}.wvn.n5,.wvn.n6{font-size:clamp(20px,min(3vw,5.5vh),42px)}
+</style>
+</head>
+<body>
+<div class="vignette"></div>
+
+<header>
+  <div class="logo"><img src="assets/logo_mw.png" alt="Metrics Works Global Manufacturing"></div>
+  <div class="crumb">Saltillo <b>//</b> <span id="crumb">Welcome Sheet</span></div>
+  <div class="sp"></div>
+  <button class="btn" id="lang">ES</button>
+  <button class="btn" id="fs">⛶ FULLSCREEN</button>
+</header>
+
+<main id="deck">
+<section class="slide act" id="s0">
+  <div class="hero-img"></div><div class="scan"></div>
+  <div class="ring" style="width:620px;height:620px;left:50%;top:50%;margin:-310px 0 0 -310px"></div>
+  <div class="ring" style="width:900px;height:900px;left:50%;top:50%;margin:-450px 0 0 -450px;animation-direction:reverse;animation-duration:70s"></div>
+  <div class="hero-in" style="position:absolute;inset:0;justify-content:center">
+    <div class="hero-logo rv"><img src="assets/logo_mw.png" alt="Metrics Works"></div>
+    <div class="company rv">Metrics Works <b>Global Manufacturing</b></div>
+    <h1 class="hero-title rv"><em id="ttl">Welcome to Metrics Works</em></h1>
+    <div class="hero-sub rv">Saltillo · Coahuila · México</div>
+    <div class="wel rv" id="wel" hidden></div>
+  </div>
+  <button class="btn" id="gear" type="button" aria-label="Settings"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+</section>
+</main>
+
+<script>
+/* Welcome Sheet independiente — comparte la bienvenida guardada (mws_welcome) con la presentación completa cuando se abre desde el mismo origen */
+(function(){
+  const $=s=>document.querySelector(s);
+  let lang='en';
+  let WEL={name:'',names:'',msg:'',date:'',logo:''};
+  try{Object.assign(WEL,JSON.parse(localStorage.getItem('mws_welcome')||'{}'))}catch(e){}
+  const q=new URLSearchParams(location.search);
+  if(q.get('names'))WEL.names=q.get('names').replace(/\|/g,'\n');if(q.get('name'))WEL.name=q.get('name');if(q.get('msg'))WEL.msg=q.get('msg');if(q.get('date'))WEL.date=q.get('date');
+  const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const save=()=>{try{localStorage.setItem('mws_welcome',JSON.stringify(WEL))}catch(e){alert(lang==='es'?'No se pudo guardar (logo muy grande).':'Could not save (logo too large).')}};
+  function renderWel(){const w=$('#wel');const nl=WEL.names.split(/\n/).map(x=>x.trim()).filter(Boolean),on=!!(nl.length||WEL.name.trim()||WEL.msg.trim()||WEL.logo);w.hidden=!on;if(!on){w.innerHTML='';return}
+    w.innerHTML=`<div class="wk">${lang==='es'?'Bienvenidos':'Welcome'}</div>${WEL.logo?`<div class="wlogo"><img src="${WEL.logo}" alt=""></div>`:''}${WEL.name.trim()?`<div class="wc">${esc(WEL.name)}</div>`:''}${nl.length?`<div class="wvn n${Math.min(nl.length,6)}">${nl.map(x=>`<div>${esc(x)}</div>`).join('')}</div>`:''}${WEL.msg.trim()?`<div class="wm">${esc(WEL.msg).replace(/\n/g,'<br>')}</div>`:''}${WEL.date.trim()?`<div class="wd">${esc(WEL.date)}</div>`:''}`}
+  const T={en:{t:'Welcome',sub:'Welcome message for visiting customers.',fV:'Visit Names (one per line)',fN:'Company / customer',fM:'Message',fD:'Date / visit',fL:'Customer logo',fLb:'Choose logo',fLc:'Remove logo',fClr:'Clear welcome',done:'Done',crumb:'Welcome Sheet',ttl:'Welcome to Metrics Works'},
+           es:{t:'Bienvenida',sub:'Mensaje de bienvenida para clientes en visita.',fV:'Nombres de la visita (uno por línea)',fN:'Empresa / cliente',fM:'Mensaje',fD:'Fecha / visita',fL:'Logo del cliente',fLb:'Elegir logo',fLc:'Quitar logo',fClr:'Limpiar bienvenida',done:'Listo',crumb:'Hoja de Bienvenida',ttl:'Bienvenidos a Metrics Works'}};
+  let pan=null;
+  function render(){const t=T[lang];
+    pan.innerHTML=`<div class="sbox"><div class="shead"><h3>⚙ ${t.t}</h3><button class="btn sx" aria-label="Close">✕</button></div>
+      <p class="ssub">${t.sub}</p>
+      <div class="wform"><label>${t.fV}<textarea id="wf-v" rows="4" maxlength="400">${esc(WEL.names)}</textarea></label>
+      <label>${t.fN}<input type="text" id="wf-n" maxlength="80" value="${esc(WEL.name)}" placeholder="ZF · Eaton · Stillwell…"></label>
+      <label>${t.fM}<textarea id="wf-m" rows="3" maxlength="240">${esc(WEL.msg)}</textarea></label>
+      <label>${t.fD}<input type="text" id="wf-d" maxlength="60" value="${esc(WEL.date)}"></label>
+      <div class="wlg"><span style="font-size:12px;color:var(--mut)">${t.fL}</span>${WEL.logo?`<img src="${WEL.logo}" alt="">`:''}<button class="btn" id="wf-lb">${t.fLb}</button>${WEL.logo?`<button class="btn" id="wf-lc">${t.fLc}</button>`:''}<input type="file" id="wf-f" accept="image/*" hidden></div>
+      <div><button class="btn" id="wf-x">${t.fClr}</button></div></div>
+      <div class="sfoot"><span></span><button class="btn on sd">${t.done}</button></div></div>`;
+    pan.querySelector('.sx').onclick=pan.querySelector('.sd').onclick=close;
+    pan.onclick=e=>{if(e.target===pan)close()};
+    const live=(id,k)=>{$(id).oninput=e=>{WEL[k]=e.target.value;save();renderWel()}};live('#wf-v','names');live('#wf-n','name');live('#wf-m','msg');live('#wf-d','date');
+    $('#wf-lb').onclick=()=>$('#wf-f').click();
+    $('#wf-f').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const sc=Math.min(1,360/im.height,720/im.width),c=document.createElement('canvas');c.width=Math.round(im.width*sc);c.height=Math.round(im.height*sc);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);WEL.logo=c.toDataURL('image/png');save();renderWel();render()};im.src=u};
+    const lc=$('#wf-lc');if(lc)lc.onclick=()=>{WEL.logo='';save();renderWel();render()};
+    $('#wf-x').onclick=()=>{WEL={name:'',names:'',msg:'',date:'',logo:''};save();renderWel();render()}}
+  function open(){if(pan)return;pan=document.createElement('div');pan.id='setp';document.body.appendChild(pan);render();requestAnimationFrame(()=>pan&&pan.classList.add('on'))}
+  function close(){if(!pan)return;const p=pan;pan=null;p.classList.remove('on');setTimeout(()=>p.remove(),250)}
+  $('#gear').onclick=open;
+  addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+  $('#lang').onclick=()=>{lang=lang==='en'?'es':'en';$('#lang').textContent=lang==='en'?'ES':'EN';document.documentElement.lang=lang;$('#crumb').textContent=T[lang].crumb;$('#ttl').textContent=T[lang].ttl;renderWel();if(pan)render()};
+  $('#fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()};
+  renderWel();
+})();
+</script>
+</body>
+</html>
